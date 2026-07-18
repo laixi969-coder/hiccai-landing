@@ -47,8 +47,21 @@ API access: read endpoint/key from the project's .env or config; if none, fall b
 
 - `<title>` (≤ 60 chars, claim-led), `<meta name="description">` (the proposition, ≤ 155 chars).
 - Open Graph + Twitter card: `og:title`, `og:description`, `og:image` (1200×630, the page must survive as a 微信/小红书/Slack share card). No imagery assets on the page? Screenshot the hero section at 1200×630 and use that — a share card must always exist.
-- One `<h1>` = the hero headline; semantic heading order; `lang` attribute set correctly (`zh-CN` / `en`).
-- `<html>` structured data (Product/Event JSON-LD) when the page type fits.
+- One `<h1>` = the hero headline; semantic heading order (`h1→h2→h3`, real tags not styled divs); landmarks (`header/main/section/footer`); `lang` set correctly (`zh-CN` / `en`).
+- Structured data (JSON-LD) matched to page type: Product, Event, Organization; FAQPage on the objections section.
+- `<link rel="canonical">` when the deploy URL is known; for standalone-domain deploys also ship `robots.txt` + `sitemap.xml`.
+
+## GEO — Generative Engine Optimization
+
+Landing pages are now read by AI assistants (ChatGPT, Perplexity, Claude) as often as by Google. Optimize for being **quoted**, not just ranked:
+
+- **`/llms.txt`** — ship one at site root: plain-language summary of what the product is, who it's for, key verifiable facts, pricing, canonical links. Same facts as the page, zero marketing fluff.
+- **Quotable proposition** — the one-sentence definition (`[Product] is the [category] for [audience]`) must exist as continuous visible HTML text near the top (h1 or first paragraph) — not baked into an image, not split across animated `<span>`s.
+- **Answer-shaped FAQ** — write the objections section as real Q&A with self-contained 1–3 sentence answers, marked up with FAQPage JSON-LD. This is the section engines lift verbatim.
+- **Citable facts** — engines cite specifics ("9 editable frames from one story", "9 月 25 日起免费入场"), never superlatives. The no-fabrication integrity rule applies with full force here: an invented fact quoted by an AI engine is reputational damage at scale.
+- **Entity consistency** — brand name + category appear together verbatim across `<title>`, h1, og tags, JSON-LD, and llms.txt, so engines learn the association ("Sogogo — AI 视频创作工作台").
+- **Crawler access** — robots.txt allows `GPTBot`, `ClaudeBot`, `Claude-Web`, `PerplexityBot`, `Google-Extended` by default (ask the user only if they want to opt out); all key claims server-rendered in the HTML — content injected by JS after load is invisible to most AI crawlers.
+- **Text over pixels** — any claim that matters exists as HTML text; text living only inside images doesn't exist for engines.
 
 ## Analytics & conversion events
 

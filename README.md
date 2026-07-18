@@ -8,9 +8,9 @@
 
 ## What it does / 它做什么
 
-**EN** — Covers the full journey from brief to verified deliverable: strategy (proposition, user tension, proof path), narrative structure, layered copywriting, visual & motion direction, runnable single-file HTML implementation, and pre-delivery verification. Also handles audits and redesigns of existing pages.
+**EN** — Covers the full journey from brief to verified deliverable: strategy (proposition, user tension, proof path), narrative structure, layered copywriting, visual & motion direction, runnable single-file HTML implementation, and pre-delivery verification. Also handles audits and redesigns of existing pages. Every built page ships with SEO **and GEO** (Generative Engine Optimization) baked in: llms.txt, FAQPage JSON-LD, a quotable proposition in plain HTML, and AI-crawler access — so the page gets cited by ChatGPT/Perplexity/Claude, not just ranked by Google.
 
-**中文** — 覆盖从需求到验证交付的全链路：策略（主张 / 用户张力 / 证明路径）、叙事结构、分层文案、视觉与动效方向、可直接打开的单文件 HTML 实现、交付前浏览器验证。同时支持对现有页面的审计和改版。
+**中文** — 覆盖从需求到验证交付的全链路：策略（主张 / 用户张力 / 证明路径）、叙事结构、分层文案、视觉与动效方向、可直接打开的单文件 HTML 实现、交付前浏览器验证。同时支持对现有页面的审计和改版。产出的页面自带 SEO **与 GEO**（生成式引擎优化）：llms.txt、FAQ 结构化标注、纯 HTML 可引用主张、放行 AI 爬虫——不止被 Google 收录，还要被 ChatGPT/Perplexity/Claude 引用。
 
 Page types / 适用页型：brand & product pages, AI tool / SaaS homepages, launch pages, campaign microsites, event & exhibition pages, lead-gen / B2B pages, premium real estate pages, app download pages.
 

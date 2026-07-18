@@ -115,7 +115,7 @@ When the page needs photographic or illustrative imagery:
 
 ### Step 7 — Build
 
-Default: single self-contained HTML file (inline CSS/JS) unless the project already has a stack — then follow the project's conventions. Save standalone pages into the user's current project directory as `landing-<project>.html` (state the full path when delivering); never scatter files elsewhere. Implementation standards (typography incl. Chinese, responsive rules, performance budget, SEO/OG meta, analytics events, form handling): `references/build-standards.md`.
+Default: single self-contained HTML file (inline CSS/JS) unless the project already has a stack — then follow the project's conventions. Save standalone pages into the user's current project directory as `landing-<project>.html` (state the full path when delivering); never scatter files elsewhere. Implementation standards (typography incl. Chinese, responsive rules, performance budget, SEO + GEO — incl. llms.txt, FAQPage JSON-LD, AI-crawler access — analytics events, form handling): `references/build-standards.md`.
 
 ### Step 8 — Verify, then deliver
 
@@ -158,7 +158,7 @@ Match the request: strategy doc, sitemap & section outline, full page copy, desi
 **Strategy**: one primary goal; benefit clearer than features; first screen self-explanatory; built on a real tension; every major claim has visible proof.
 **Content**: each section answers a different question; headings result-led and specific; CTAs concrete; numbers credible; nothing that doesn't move the decision.
 **Design**: one coherent mother concept; distinctive without being decorative; obvious hierarchy; product visuals demonstrate, not decorate; rhythm changes intentionally.
-**Build**: every animation has a job; mobile independently designed; performance, accessibility, reduced motion handled; conversion events specified; page verified open-and-click, not just written.
+**Build**: every animation has a job; mobile independently designed; performance, accessibility, reduced motion handled; conversion events specified; SEO/GEO present (meta + JSON-LD + quotable proposition as HTML text; llms.txt & robots.txt for standalone deploys); page verified open-and-click, not just written.
 
 ## Edge Cases & Fallbacks
 
