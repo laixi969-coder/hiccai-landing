@@ -1,0 +1,78 @@
+# Build & Delivery Standards
+
+## Stack default
+
+- Standalone page: **one self-contained HTML file** — inline CSS/JS, system font stack or self-hosted fonts, no CDN dependencies that break offline preview. Open-in-browser is the acceptance test.
+- Inside an existing project: follow that project's stack and CLAUDE.md conventions instead.
+- No build step, no framework, unless the project already has one.
+
+## Typography
+
+- Define desktop & mobile type scale, max line length (~65ch en / ~38em zh), weight hierarchy. Hierarchy comes from scale and weight, not colors.
+- Headlines readable in one glance; rarely exceed 3 lines.
+- **Chinese**: line-height 1.7–1.9 body (vs 1.5–1.6 en); letter-spacing 0.02–0.05em on headings; font stack e.g. `"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif`; serif option `"Noto Serif SC", "Songti SC", serif` for premium/editorial. Never fake-bold Chinese with text-shadow.
+- Web fonts: subset or `font-display: swap`; Chinese full fonts are multi-MB — prefer system fonts or subsetted headings-only.
+
+## Responsive
+
+Mobile is a different reading sequence, not a compressed desktop page.
+
+- Message and CTA before decorative visuals; primary CTA large and thumb-friendly (min 44px target).
+- Hover-only information gets a tap equivalent.
+- Crop/simplify complex product screenshots; collapse multi-column grids with intentional content order.
+- Remove nonessential motion and large video on mobile.
+- Sticky CTA / chat widget / cookie notice must never hide content.
+- Test at 390px and 1440px minimum.
+
+## Performance budget
+
+- First screen usable < 2s on 4G; total page ≤ 2MB initial load.
+- Images: WebP/AVIF, explicit width/height (no layout shift), `loading="lazy"` below the fold.
+- Video: muted autoplay loop only when it is proof; `preload="metadata"`, poster image, never autoplay sound.
+- No render-blocking third-party scripts in `<head>`.
+
+## Generated imagery
+
+Pipeline when an image-generation API is available (gpt-image-2 or project-configured provider):
+
+1. **Prompt authoring** — follow `imagegen-frontend-web` art direction: one prompt per section needing imagery; vary composition anchors (never default left-text/right-image every time); one consistent palette + accent across all images; ban purple-AI-glow, floating blobs, generic dashboard spam.
+2. **Aspect ratios** — hero background 21:9 or 16:9; section side-image 4:3 or 3:4; evidence grid tiles 1:1; OG share card 1200×630 (generate this too).
+3. **Post-process** — convert to WebP (quality ~80), fit the ≤2MB page budget; save beside the page in `assets/` (or embed as data URI only if the file must stay single); write meaningful alt text.
+4. **Consistency check** — view all generated images together before embedding; if two images could belong to different websites, regenerate the outlier with the shared palette/mother-concept restated in the prompt.
+5. **Integrity rule** — generated imagery is atmosphere, not evidence. Never generate fake customer photos, fake results, fake screenshots of the product, or fake real-world scenes presented as real (楼盘实景、客户案例). Proof sections use real assets or labeled placeholders.
+
+API access: read endpoint/key from the project's .env or config; if none, fall back to CSS/SVG composition and report what enabling image generation would require.
+
+## SEO & share
+
+- `<title>` (≤ 60 chars, claim-led), `<meta name="description">` (the proposition, ≤ 155 chars).
+- Open Graph + Twitter card: `og:title`, `og:description`, `og:image` (1200×630, the page must survive as a 微信/小红书/Slack share card). No imagery assets on the page? Screenshot the hero section at 1200×630 and use that — a share card must always exist.
+- One `<h1>` = the hero headline; semantic heading order; `lang` attribute set correctly (`zh-CN` / `en`).
+- `<html>` structured data (Product/Event JSON-LD) when the page type fits.
+
+## Analytics & conversion events
+
+Specify (even if the user hasn't chosen a tool yet) the event list:
+
+- `page_view`, `hero_cta_click`, `section_view` (per major section), `final_cta_click`, `form_submit`, `form_error`.
+- Every CTA gets a distinct identifier so A/B copy tests are measurable later.
+- **No tracking tool configured → instrument with `data-event="…"` attributes plus one clearly commented mount point. Never insert a placeholder or invented tracking ID (fake gtag/GA id) — it looks live but records nothing.** Wire a real tool only when the user supplies its ID.
+
+## Forms
+
+- Fewest fields that still qualify the lead; label every field; inline validation with friendly messages.
+- State what happens after submit (who replies, how fast); show a real success state, not an alert().
+- Validate on both client and server if a backend exists; never trust input.
+
+## Accessibility minimum
+
+- Contrast ≥ 4.5:1 body text; visible focus states; alt text on meaningful images; keyboard-reachable CTAs; `prefers-reduced-motion` respected.
+
+## Verification before delivery (mandatory)
+
+1. Open the built page (browser or /browse) at 1440px and 390px.
+2. First-screen five questions answered; primary CTA above the fold on mobile.
+3. Click every link/CTA/form path — no dead ends, no console errors.
+4. Toggle reduced motion; confirm content readable without animation.
+5. Check share card metadata is present.
+Report results honestly; a page that was written but never opened is not delivered.
