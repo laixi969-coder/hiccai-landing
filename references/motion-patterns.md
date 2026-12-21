@@ -38,6 +38,6 @@ Easing: entrances ease-out, exits ease-in, movement ease-in-out. Default `cubic-
 
 - CSS transitions/animations first; JS (IntersectionObserver) for scroll reveals; GSAP + ScrollTrigger only when the page genuinely needs pinning/scrubbing (then consult the gsap-core / gsap-scrolltrigger skills; gsap-performance for jank).
 - Taste layer: emil-design-eng for easing/duration/physicality judgment; apple-design for gesture-driven or spring-based interactions; animation-vocabulary to name an effect precisely before prompting for it.
-- Delivery gate: run review-animations on the built page; fix anything it flags on purpose, easing, interruptibility, or accessibility before handoff.
+- Test the built page for purpose, easing, interruptibility and accessibility. Check pending, failure and recovery with [OJO 06](ojo-design.md). Any specialist skills mentioned here are optional.
 - Animate `transform` and `opacity` only; never `top/left/width/height`.
 - Scroll reveals: threshold ~0.2, animate once, never re-trigger on scroll-up.

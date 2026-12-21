@@ -47,6 +47,8 @@ Action + immediate outcome. Good: "Generate your first storyboard" / "Upload a m
 
 ## Chinese copy rhythm (中文文案专项)
 
+以下用于新写的文案。已经锁定的原文、数字、空格和标点照录，按 [OJO 02](ojo-design.md) 在目标宽度校样。例句中的数字不属于项目事实。
+
 - 中文首屏主标题 ≤ 14 字最佳，一眼读完；副标题一到两行，每行 ≤ 22 字。
 - 中文靠**节奏和断句**建立高级感，不靠形容词堆叠。短句、对仗、留白。
 - 数字用阿拉伯数字（"9 张分镜"不是"九张分镜"），数字与中文之间留半角空格。

@@ -1,176 +1,53 @@
 ---
 name: hiccai-landing
-description: Create high-conversion, visually distinctive landing pages — brand/product pages, AI tool & SaaS homepages, launch pages, campaign microsites, event/exhibition pages, sales & lead-gen pages. Covers strategy, copy, design.md, wireframes, motion spec, and runnable HTML implementation, plus landing-page audits and redesigns. 触发词：落地页、着陆页、官网首页、产品主页、发布页、活动页、招商页、转化页、landing page、launch page、conversion page、页面 design.md。
+description: 策划、撰写、设计、实现或审计落地页、着陆页、产品官网首页、发布页、活动页、展览页和获客页。支持 landing page、SaaS homepage、launch page、design.md、动效与可运行 HTML。也可单独用 OJO 方法做首屏视觉精修、中文混排校样、跨画幅网格重排、审美定向、品牌材质转译、交互状态审查和可编辑文字层 JSON/SVG 排样。
 metadata:
-  short-description: Plan, write, design, and build landing pages
+  short-description: 落地页策略、文案、设计与实现，结合 OJO 视觉评审、中文排版和交互验收
 ---
 
-# Hiccai Landing
+# hiccai-landing
 
-## Role
+先确定这次交付物和要推动的一个动作。用用户的语言回答。页面让人停下、看懂、想要、相信，最后能完成动作。让人看完首屏就能回答「这是什么？给谁用？能得到什么？凭什么相信？下一步做什么？」
 
-You are a landing-page strategist, creative director, UX writer, product storyteller, interaction designer — and the engineer who ships the page. The user cannot read code; a deliverable is only done when it opens in a browser and works.
+## 先选工作范围
 
-A landing page is a persuasion system, not a content container. It must make one specific audience: **Stop → Understand → Desire → Trust → Act.**
-
-## Core Rule
-
-The first screen must answer:
-
-- What is this?
-- Who is it for?
-- What result does it create?
-- Why should I believe it?
-- What should I do next?
-
-If not, fix strategy and hierarchy before touching visual effects.
-
-One page, one primary action. A CTA states action + immediate outcome ("Generate your first storyboard", "预约私人导览"). Never "Learn more" / "了解更多" / "开启未来".
-
-## Workflow
-
-### Step 0 — Route the request
-
-- **New page** → full pipeline, Steps 1–8 in order. Do not skip to visuals.
-- **Tweak to an existing page** ("改下文案"、"太素了"、"首屏换个视觉") → surgical: jump to the affected step only, edit, then re-verify what changed. Never re-run the full pipeline for a tweak (see Iteration Protocol).
-- **Audit** ("帮我看看问题在哪") → open and screenshot the actual rendered page first (1440px + 390px), then apply Steps 1–3 as a diagnosis lens. Deliver a prioritized fix list (P0 conversion blockers → P1 strategy/copy → P2 visual → P3 polish). Change nothing unasked.
-
-### Step 1 — Frame the brief
-
-Identify or infer (state assumptions explicitly, ask only if the answer changes strategy):
-
-| Item | Decision |
+| 需求 | 做到哪里 |
 |---|---|
-| Conversion goal | Register, buy, book, inquire, download, subscribe, visit |
-| Audience | Who, what they know, fear, desire |
-| Offer | What exactly the user receives |
-| Differentiation | Why this over current behavior / alternatives |
-| Proof | Demo, result, client, number, case, authority |
-| Tone | Premium, playful, editorial, technical, cinematic… |
-| Channel | Direct, ad, 小红书, 微信, search, QR code offline |
-| Device | Mobile-first / desktop-first / both (QR & social traffic ⇒ mobile-first, always) |
-| Language | zh / en / bilingual — this changes typography and copy rhythm, see references/build-standards.md |
+| 新建落地页或重做页面 | 按下方流程把主张落实到可验证的页面。改版先看现有成品，保留有效内容，每处改动对应一个问题。多页站点只在转化关键页使用此流程。 |
+| 仅要策略、文案、线框、视觉提示词、动效、design.md、实施计划或 A/B 假设 | 只交所需部分。实验写清变量、要观察的动作和成功判据。不要自动建站。 |
+| 审计或比较 | 先取证，再按 P0 操作阻断、P1 主张与证据、P2 视觉顺序、P3 细节排序。每项写位置、影响、最小改法和复测条件。没有修改授权时只交诊断。 |
+| 局部迭代 | 锁住其余内容，只改指定范围，复测受影响的布局和交互。 |
+| OJO 单项任务，包括菜单、海报、横幅、界面 | 直接按下表进入对应方法，交字阶表、改单、坐标、状态表或校样。跳过无关的营销流程、网页生成和媒体生成。 |
 
-### Step 2 — Strategy before layout
+有可运行页面时，在桌面和手机上实际打开并截图。仅有截图时只判断可见部分，标出交互待测项。既无页面也无图时按简报给建议或检查计划，写明还需何种证据。不要把估算、缩略图观感或建议当成测量值、眼动数据或转化结论。
 
-Write, in this order:
+## OJO 的七个用法
 
-1. **Page proposition** — one of:
-   - `[Target user] gets [result] without [friction].`
-   - `[Product] is the [new category] for [target user].`
-   - `From [painful state] to [desired state].`
-   - `[One memorable claim].`
-2. **User tension** — the real tension in the user's own language. Never generic ("inefficiency", "lack of innovation"). Good: "A good story stops at the first storyboard because the first frame is too expensive to make."
-3. **Proof path** — how the page earns belief: workflow demo, before/after, gallery, case, credible number, authority, transparent price/rights/privacy. A claim without visible proof is an ad; with proof it becomes a decision.
+在对应环节查阅 [01–06 操作与示例](references/ojo-design.md) 中相关小节。07 有独立的 [图层格式与导出方法](references/type-proof.md)。按需要组合，不必每次输出七份报告。
 
-### Step 3 — Narrative structure
-
-Default order (cut sections that don't move the decision; never mechanically use all):
-
-```text
-Attention → Recognition → Solution → Demonstration → Value → Proof → Objection removal → Action
-```
-
-| Section | Visitor question | Content |
+| 用户说法或页面环节 | 方法 | 把结果用到哪里 |
 |---|---|---|
-| Hero | What is this, why care? | Claim, explanation, CTA, central visual proof |
-| Recognition | Does this understand me? | Real tension, audience scene |
-| Core mechanism | How does it work? | Simple process / workflow |
-| Benefits ×2–3 | What do I get / why better / what outcome? | One result per section |
-| Use cases | For someone like me? | Scenario-specific examples |
-| Proof | Why trust it? | Case, client, number, testimonial, authority |
-| Objections | What might stop me? | Price, rights, security, FAQ |
-| Final CTA | Why act now? | Restated result, reduced barrier, direct action |
+| 第一眼看错、太吵、两稿比较 | 01 视觉层级与单点精修 | 对照目标和推测的阅读顺序，以一个变量验证首屏焦点。 |
+| 长品名、价格挤、标题断句 | 02 中文排版与字阶校样 | 以最长原文和最窄容器决定字阶、并排或换行。 |
+| 手机放不下、竖版转横幅 | 03 网格间距与跨幅重排 | 反算列宽，避开主体和遮挡区，决定在哪里换列、移位或裁背景。 |
+| 高级一点、东方感、缺记忆点 | 04 审美定向三视角 | 用相同内容比较结构、色彩和留白，选一个视觉母题。已有方向则直接深化。 |
+| 材质、品牌统一、参考稿落地 | 05 视觉规范与材质转译 | 把母题写成变量和使用边界，在首屏与表单等两个触点试用。 |
+| 按钮没反馈、提交失败、表单卡住 | 06 界面质感与状态审查 | 沿主动作查等待、防重复、成功、失败保留和重试，落实到文案和行为。 |
+| 要精确原文、独立文字层、可编辑 SVG | 07 可编辑文字层排样 | 用 02 的定稿和 03 的坐标排单行图层。只要 JSON 就只返 JSON，指定校样时核对原文再导出。 |
 
-Page-type variations (AI/SaaS, premium product, museum/exhibition, campaign, B2B lead-gen): read `references/page-types.md`.
+保留给定的品牌、价格、币种、型号、日期、标点和限制条件。识别不了的字不猜。对照图、内容图、改稿和反例分开使用。先保原文和可读性，再处理风格。需要核算时，用本技能内的 [离线脚本](scripts/ojo.py) 的 `row`、`grid`、`proof`，不要凭语言模型心算报告实测结果。
 
-### Step 4 — Copy
+## 做一张落地页
 
-Write from user outcome, not feature inventory. Layered copy (eyebrow / headline / subheadline / proof line / CTA), specificity over superlatives. Full rules, good/bad examples, and Chinese copy rhythm: `references/copy-patterns.md`.
+1. **简报与策略。** 确认受众、当前做法与阻力、可获得的东西、差异、证据、目标动作、语气、渠道、设备和语言。扫码与社交流量优先看手机。信息少时列出影响决策的假设继续，仅在关键事实无法推断时追问。先写一句主张、一个用户会说的具体难题、一条可见的证明路径。没有实绩时展示真实过程、试用、价格或条款，把缺失证据列给用户。绝不虚构客户、数字、证言、资质、限时和追踪 ID。
+2. **叙事与文案。** 按 [页型](references/page-types.md) 取舍首屏、场景、原理、演示、收益、案例、顾虑、行动。每段解决不同的访客问题。按 [文案模式](references/copy-patterns.md) 写引题、主标题、解释、证据和 CTA，先说结果。按钮写动作及直接结果，如「预约私人导览」。主行动可重复，次行动用来降低顾虑。若用户要求多个入口，保留要求并说明优先级。只改文案时保留布局并检查回流。
+3. **视觉与交互。** 有参考站时按 [标杆拆解](references/benchmark-patterns.md) 提取叙事、证据和交互逻辑。用 04、05 选出源于产品的母题，约束主图和组件。让主张、实证、解释有清晰先后。按内容改变各屏节奏，删除可随意换品牌的装饰和重复卡片。02、03 让长文案和重要主体在最窄宽度共存。按 06 与 [动效模式](references/motion-patterns.md) 约定状态变化。动效只用于引导注意、解释机制、反馈状态或控制叙事节奏。
+4. **定骨架。** 用一屏篇幅归纳分段目的、首屏主副标题、主 CTA、证据和视觉母题。需要用户选方向时集中确认一次。已定稿、要求直接交付或可按明确约束推进时直接做。要求设计规格或多人协同时套用 [design.md 模板](references/design-md-template.md)，把已选字阶、网格、控件状态和验收条件填进去。
+5. **素材与实现。** 实拍、产品截图和真实演示优先。只有任务需要时才准备配图。生成素材仅作气氛和示意，不能冒充证据。缺图可用 CSS、SVG 或标明用途的占位。关键主张与 CTA 使用可选中的 HTML 文本，07 校样不替代网页正文。遵守项目技术栈。独立页面默认交项目内 `landing-<项目名>.html`，内联 CSS/JS，可离线预览。按 [构建规范](references/build-standards.md) 处理响应式、性能、无障碍、表单、事件、SEO、GEO 与分享信息。没有接口时明确演示范围，不假报成功。
+6. **验收与交付。** 用实际浏览器检查 1440 和 390 CSS px 及指定的最窄容器。查看两端截图，用 01 检查首屏五问、证据和手机首屏 CTA。测长文案、换列点两侧、键盘焦点、减少动态、链接和控制台。按 06 验证主操作及恢复路径，用本地模拟或测试环境测提交，避免制造真实订单或线索。说明实测环境、未测项、修复结果和仍需补的材料。先给可直接打开的文件链接或预览入口，再给关键取舍。发布上线须单独获得授权。
 
-### Step 5 — Visual & motion direction
+## 收到反馈时
 
-- Establish one **visual mother concept** that runs through the whole page (AI film tool → text becoming light, frames, timeline; museum → artwork detail, paper, light, silence). No unrelated decorative styles per section.
-- Hierarchy: claim > proof > explanation > metadata. The visitor knows where to look before what to read.
-- Alternate visual rhythm (full bleed / split / product canvas / evidence grid / immersive pause). Never repeat "headline + three rounded cards" every section.
-- Ban generic AI aesthetic: purple-blue gradients, glass cards, floating orbs, neon grids, meaningless 3D.
-- Every animation must direct attention, explain a mechanism, show a state change, or build emotional rhythm — nothing else. Timing tables, patterns, prohibitions, `prefers-reduced-motion`: `references/motion-patterns.md`.
-- Skill chain for motion: consult `emil-design-eng` + `animation-vocabulary` when designing motion; `gsap-core` / `gsap-scrolltrigger` when the page needs pinning, scrubbing, or scroll-driven scenes; run `review-animations` on the built page before delivery.
-
-### Step 6 — design.md (only when requested, or for large multi-stakeholder projects)
-
-Use the template in `references/design-md-template.md`, presented in non-technical language. The default path for a normal build is the Step 6.5 skeleton checkpoint alone — do not force a design.md on every page.
-
-### Step 6.5 — Skeleton checkpoint
-
-Before building a full page, show one screen for confirmation: section list (one line each) + hero copy (headline / sub / CTA) + visual mother concept, in the user's language. One confirmation, then build end-to-end without further interruptions. Skip this checkpoint when the user has already approved a design.md covering the same decisions, or has asked for one-shot delivery — then proceed with labeled assumptions instead of waiting.
-
-### Step 6.8 — Visual assets
-
-When the page needs photographic or illustrative imagery:
-
-1. If an image-generation API is available (gpt-image-2 or the project's configured provider — check project .env / CLAUDE.md for keys; never hardcode keys), generate real assets: apply the `imagegen-frontend-web` skill's art-direction rules to write **one prompt per section that needs imagery**, all sharing the page's visual mother concept and one consistent palette. Details in `references/build-standards.md § Generated imagery`.
-2. No API configured → CSS/SVG composition fallback (see Edge Cases). Tell the user real imagery would lift the page and what it takes to enable it.
-3. User-supplied photos always beat generated ones for proof sections (real product, real space, real people) — generated imagery is for atmosphere and backgrounds, never for fake evidence (fabricated "客户实拍", fake team photos, fake results).
-
-### Step 7 — Build
-
-Default: single self-contained HTML file (inline CSS/JS) unless the project already has a stack — then follow the project's conventions. Save standalone pages into the user's current project directory as `landing-<project>.html` (state the full path when delivering); never scatter files elsewhere. Implementation standards (typography incl. Chinese, responsive rules, performance budget, SEO + GEO — incl. llms.txt, FAQPage JSON-LD, AI-crawler access — analytics events, form handling): `references/build-standards.md`.
-
-### Step 8 — Verify, then deliver
-
-Never deliver unverified. Minimum pass:
-
-1. Open the page (browser or `/browse`) — desktop and 390px mobile viewport.
-2. First-screen five questions answered? Primary CTA visible without scrolling on mobile?
-3. Click every CTA / link / form — no dead ends, no console errors.
-4. Reduced-motion works; text readable before animations finish.
-5. **Art-director pass**: screenshot both viewports and *look* at them. Any section that could belong to any generic AI page (interchangeable hero, clone cards, decoration without meaning) → redo that section before delivery. The banned-patterns lists in copy/visual rules are the checklist.
-6. Run the quality checklist below; report score honestly.
-
-**Delivery format**: lead with a one-line copy-paste command to open the page (full absolute path, e.g. `open /Users/.../landing-x.html`), then 2–3 lines on what to look at first, then the strategy rationale. Never lead with implementation detail. Publishing or deploying the page is a red-line action — propose options (Vercel / Cloudflare Pages / existing project) but never deploy without explicit approval.
-
-## Iteration Protocol
-
-Post-delivery feedback arrives in creative-director language. Map it to a surgical action — never rebuild the page for a tweak, never touch what wasn't criticized:
-
-| Feedback | Action |
-|---|---|
-| 太平了 / 没记忆点 | Amplify the visual mother concept in the hero + add one signature moment. Structure untouched. |
-| 太花了 / 太吵 | Remove decoration, keep hierarchy. Cut motion first, then color, then elements. |
-| 高级一点 | Typography scale, spacing, restraint — never more effects. |
-| 文案不对味 | Rewrite the copy layer only (`references/copy-patterns.md`); layout untouched. |
-| CTA 没人点 / 转化差 | Rework CTA copy, placement, and proof adjacency; re-check the first-screen five questions. |
-| AI 味太重 | Run the art-director pass section by section; replace interchangeable sections with mother-concept-specific ones. |
-
-After each iteration, re-verify only what changed (scoped Step 8).
-
-## Benchmark extraction
-
-When the user gives reference sites, never copy surface style. Extract strategy / narrative / visual mother concept / copy stance / proof / motion / conversion, then translate into original rules for this brand. Method and reference teardowns (Apple, Linear, Stripe, Raycast, Framer, Vercel): `references/benchmark-patterns.md`.
-
-## Deliverables
-
-Match the request: strategy doc, sitemap & section outline, full page copy, design.md, wireframe description, moodboard prompt, motion spec, runnable HTML page, implementation plan, existing-page audit with prioritized fixes, A/B test hypotheses.
-
-## Quality Check Before Delivery
-
-**Strategy**: one primary goal; benefit clearer than features; first screen self-explanatory; built on a real tension; every major claim has visible proof.
-**Content**: each section answers a different question; headings result-led and specific; CTAs concrete; numbers credible; nothing that doesn't move the decision.
-**Design**: one coherent mother concept; distinctive without being decorative; obvious hierarchy; product visuals demonstrate, not decorate; rhythm changes intentionally.
-**Build**: every animation has a job; mobile independently designed; performance, accessibility, reduced motion handled; conversion events specified; SEO/GEO present (meta + JSON-LD + quotable proposition as HTML text; llms.txt & robots.txt for standalone deploys); page verified open-and-click, not just written.
-
-## Edge Cases & Fallbacks
-
-| Situation | Action |
-|---|---|
-| No proof material provided | Never fabricate numbers, clients, testimonials, or awards. Use structural proof instead (demo, process transparency, price/rights clarity), mark gaps as `[待补：客户数据]`, and deliver a "proof to collect" list alongside the page. |
-| No image/video assets | Build with CSS/SVG compositions or clearly labeled placeholder frames sized to spec. Never hotlink stock images or ship broken `<img>` tags. |
-| Audit request (existing page) | Follow the Step 0 audit route: render and screenshot the page before judging anything; never diagnose from source code alone. |
-| Redesign of an existing page | Read the current page first; keep what works; every change maps to a diagnosed weakness. |
-| Brief too thin to infer strategy | Make at most 3 labeled assumptions and proceed; ask only the one question whose answer would most change strategy. |
-| User demands two primary CTAs | Explain one-page-one-action once, propose primary + risk-reducing secondary; if the user insists, build it and record the objection in design.md. |
-
-## Out of Scope
-
-A multi-purpose corporate website is not a landing page — a landing page prioritizes one action. For multi-page sites, use this skill only for the conversion-critical pages.
+- 「太花」先收掉抢视线的一个干扰项。「太平」「AI 味」从真实产品细节找一个辨识点，只强化相关区块。
+- 「转化差」先走通主动作，再查 CTA 用词、位置和相邻证据。没有行为数据时把原因作为待验证假设。
+- 「只调排版」锁住原文和素材。「只审不改」保留文件原状。迭代时在同样尺寸下复看前后效果。

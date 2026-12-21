@@ -29,12 +29,15 @@ When asked to create `design.md`, use this structure:
 - Brand temperament:
 - Emotional curve:
 - Reference logic:
+- Selected composition, focus, and protected subject area:
 - Do / Do not:
 
 ## 5. Design System
 - Color (single system + one restrained accent):
 - Typography (heading/body family, desktop & mobile scale, line length, line height, weights):
-- Grid and spacing:
+- Longest locked copy, price groups, and narrowest line breaks:
+- Grid, gutters, and content-driven breakpoint:
+- Shared visual variables and exceptions across two touchpoints:
 - Image and video treatment:
 - UI component character:
 - Accessibility:
@@ -46,7 +49,7 @@ For every section specify:
 - Copy hierarchy (eyebrow / headline / sub / proof / CTA)
 - Required asset
 - Layout
-- Interaction / motion
+- Interaction / motion, pending state, failure recovery and focus
 - CTA
 - Mobile adaptation
 
@@ -66,8 +69,9 @@ For every section specify:
 
 ## 9. Acceptance Checklist
 - Strategy clarity
-- Visual consistency
-- Responsive behavior
+- Compare intended reading order with both rendered screenshots
+- Verify locked copy, smallest container, and subject clearance
+- Check keyboard operation, repeated clicks, and retry behavior
 - Accessibility
 - Performance
 - Conversion tracking

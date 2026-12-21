@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Offline OJO layout arithmetic and editable, flat-background SVG proofs."""
+
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+
+def estimate(text, size):
+    """Conservative em estimates only, not font metrics."""
+    return size * sum(0.7 if c in "0123456789" else 0.4 if c == " " else 1 for c in text)
+
+
+def measure(args):
+    if not all(math.isfinite(n) and n >= 0 for n in (args.width, args.left, args.right, args.gap)):
+        raise ValueError("宽度、边距和间距必须为同一单位的非负有限数")
+    inner = args.width - args.left - args.right
+    if inner <= 0:
+        raise ValueError("左右边距已占满可用宽度")
+    if args.command == "row":
+        if not (args.text.strip() and 0 < args.size <= 32768 and 0 <= args.reserved < math.inf):
+            raise ValueError("检查品名、字号和预留宽度")
+        available = inner - args.gap - args.reserved
+        estimated = estimate(args.text, args.size)
+        return dict(inner=inner, available=available, estimated=estimated,
+                    min_width=args.left + args.right + args.reserved + args.gap + estimated,
+                    fits_estimate=estimated <= available)
+    if not 1 <= args.span <= args.columns <= 100:
+        raise ValueError("要求 1 ≤ 跨列数 ≤ 总列数 ≤ 100")
+    gutters = (args.columns - 1) * args.gap
+    column = (inner - gutters) / args.columns
+    if column <= 0:
+        raise ValueError("边距和列沟已占满画布")
+    return dict(column=column, span=args.span * column + (args.span - 1) * args.gap,
+                total=args.left + args.right + args.columns * column + gutters)
+
+
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"重复字段 {key}")
+        result[key] = value
+    return result
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
+
+
+def luminance(color):
+    if not isinstance(color, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+        raise ValueError("颜色须为 #RRGGBB")
+    rgb = (n / 255 for n in bytes.fromhex(color[1:]))
+    r, g, b = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def proof(args):
+    data, originals = load(args.input), load(args.copy)
+    if not isinstance(data, dict) or "error" in data:
+        raise ValueError("需要完整排样对象，无法导出错误结果")
+    if not isinstance(originals, list) or not originals or not all(
+        isinstance(item, str) and item.strip() for item in originals
+    ):
+        raise ValueError("原文须为非空字符串数组")
+    width, height = data.get("width"), data.get("height")
+    if not all(type(n) is int and 1 <= n <= 32768 for n in (width, height)):
+        raise ValueError("画布宽高须为 1 到 32768 的整数")
+    layers, avoid = data.get("layers"), data.get("avoid")
+    if not isinstance(layers, list) or not 1 <= len(layers) <= 24:
+        raise ValueError("需要 1 到 24 个文字层")
+    if not isinstance(avoid, list) or len(avoid) > 64:
+        raise ValueError("avoid 应为数组，最多 64 个禁入框")
+
+    def box(rect):
+        if not isinstance(rect, list) or len(rect) != 4 or not all(
+            type(n) in (int, float) and 0 <= n <= 32768 for n in rect
+        ):
+            raise ValueError("坐标须为四个有效的非负数")
+        x, y, w, h = rect
+        if w <= 0 or h <= 0 or x + w > width or y + h > height:
+            raise ValueError(f"无效或越界的框 {rect}")
+        return x, y, x + w, y + h
+
+    used = [box(rect) for rect in avoid]
+    paper = luminance(data.get("background"))
+    svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width=str(width),
+                     height=str(height), viewBox=f"0 0 {width} {height}")
+    ET.SubElement(svg, "rect", width="100%", height="100%", fill=data["background"])
+    lines, faint = [], []
+    for i, layer in enumerate(layers, 1):
+        if not isinstance(layer, dict):
+            raise ValueError(f"第 {i} 层须为对象")
+        text, size, color = layer.get("text"), layer.get("size"), layer.get("color")
+        if (not isinstance(text, str) or not text.strip() or len(text) > 500
+                or re.search(r"[\x00-\x1f\x85\u2028\u2029\ud800-\udfff\ufffe\uffff]", text)):
+            raise ValueError(f"第 {i} 层需要单行有效文字，最多 500 字符")
+        if type(size) not in (int, float) or not 1 <= size <= 32768:
+            raise ValueError(f"第 {i} 层字号无效")
+        ink = luminance(color)
+        if color.lower() == data["background"].lower():
+            raise ValueError(f"第 {i} 层与底色相同")
+        if (max(ink, paper) + 0.05) / (min(ink, paper) + 0.05) < 4.5:
+            faint.append(i)
+        x, y, right, bottom = box([layer.get("x"), layer.get("y"), layer.get("w"), size * 1.2])
+        if any(x < r and l < right and y < b and t < bottom for l, t, r, b in used):
+            raise ValueError(f"第 {i} 层与文字或禁入框相交")
+        if 1.05 * estimate(text, size) > layer["w"] + 1e-6:
+            raise ValueError(f"第 {i} 层估算字宽超限，请扩框或按语义拆行")
+        used.append((x, y, right, bottom))
+        lines.append(text)
+        ET.SubElement(svg, "text", {
+            "id": f"line-{i}", "xml:space": "preserve", "x": str(x), "y": str(y),
+            "dominant-baseline": "text-before-edge", "font-family": "sans-serif",
+            "font-weight": "600", "font-size": str(size), "fill": color,
+        }).text = text
+    if "".join(lines) != "".join(originals):
+        raise ValueError("文字层与逐条原文不符，请检查顺序、金额、空格和标点")
+    if args.output.suffix.lower() != ".svg":
+        raise ValueError("请指定新的 .svg 输出文件")
+    payload = ET.tostring(svg, encoding="utf-8", xml_declaration=True)
+    with args.output.open("xb") as target:
+        target.write(payload)
+    return dict(svg=str(args.output), layers=len(lines), contrast_below_4_5=faint)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    row = commands.add_parser("row", help="估算标题与预留栏并排所需宽度")
+    grid = commands.add_parser("grid", help="计算列宽和跨列宽并反算总宽")
+    for group in (row, grid):
+        for field in ("width", "left", "right", "gap"):
+            group.add_argument("--" + field, type=float, required=True)
+    row.add_argument("--reserved", type=float, required=True)
+    row.add_argument("--text", required=True)
+    row.add_argument("--size", type=float, required=True)
+    grid.add_argument("--columns", type=int, required=True)
+    grid.add_argument("--span", type=int, required=True)
+    export = commands.add_parser("proof", help="核对原文和几何边界，输出可编辑 SVG")
+    for name in ("input", "copy", "output"):
+        export.add_argument(name, type=Path)
+    args = parser.parse_args()
+    try:
+        result = proof(args) if args.command == "proof" else measure(args)
+        print(json.dumps(result, ensure_ascii=False, allow_nan=False))
+    except (OSError, ValueError, OverflowError) as error:
+        sys.exit(f"排样失败 — {error}")
+
+
+if __name__ == "__main__":
+    main()
