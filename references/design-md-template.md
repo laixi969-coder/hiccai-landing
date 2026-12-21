@@ -16,6 +16,7 @@ When asked to create `design.md`, use this structure:
 - Existing awareness:
 - Motivation:
 - Friction:
+- Main objection at entry and evidence needed to resolve it:
 - Decision trigger:
 
 ## 3. Positioning
@@ -33,7 +34,8 @@ When asked to create `design.md`, use this structure:
 - Do / Do not:
 
 ## 5. Design System
-- Color (single system + one restrained accent):
+- Brand constraints, source of dominant surface color and reason for choosing it:
+- Background, text, action fill and label, image negative space and lighting:
 - Typography (heading/body family, desktop & mobile scale, line length, line height, weights):
 - Longest locked copy, price groups, and narrowest line breaks:
 - Grid, gutters, and content-driven breakpoint:
@@ -50,7 +52,7 @@ For every section specify:
 - Required asset
 - Layout
 - Interaction / motion, pending state, failure recovery and focus
-- CTA
+- CTA text, actual click result and material conditions
 - Mobile adaptation
 
 ## 7. Motion System
@@ -70,6 +72,7 @@ For every section specify:
 ## 9. Acceptance Checklist
 - Strategy clarity
 - Compare intended reading order with both rendered screenshots
+- Verify desktop and mobile surfaces, imagery, overlays and dialog colors. Explain any intentional reuse across brands.
 - Verify locked copy, smallest container, and subject clearance
 - Check keyboard operation, repeated clicks, and retry behavior
 - Accessibility

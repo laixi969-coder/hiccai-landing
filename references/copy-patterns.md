@@ -1,63 +1,58 @@
-# Copy Patterns
+# 落地页文案
 
-## Layered copy structure
+按 [hiccai-wenan](https://github.com/laixi969-coder/hiccai-wenan/tree/8fcef7540b51017cbbdda13e7c30a49539b917e3) 的商业写作思路编写的页面工作法。以下流程可独立使用。已安装该技能时，从它自己的入口读取与本次交付有关的内容。处理销售时看购买顾虑，处理传播时看分享关系，要求创意突破时再看创意评审。不同版本的资料位置可能不同，按该版本的入口定位。
 
-| Layer | Job | Example |
+## 先找到访客此刻需要的那句话
+
+先读投放入口和简报。内部留一行「谁从哪里来｜已知道什么｜还犹豫什么｜品牌能拿出什么｜本页的下一步」。把评论、访谈里的具体动作和疑问放回原来的语境。没有出处的拟写对白不能标成用户证言。
+
+开放式首屏可试几种不同的说法，例如演示一个结果、回应一个顾虑、用品牌特有的细节揭示价值。每种都要能找到对应的图、演示或已知事实。选最能回答当前问题的一种。要求改一句就直接改，保留指定原文、有效语气、字数与版本数。
+
+| 访客卡在哪里 | 页面先给什么 | 适合的下一步 |
 |---|---|---|
-| Eyebrow | Context: category, release, audience, status | "For AI filmmakers · Beta" |
-| Headline | Memorable value judgment | "A story becomes a shootable storyboard." |
-| Subheadline | Explain the promise: what, who, how | "Paste a script; get 9 editable frames with consistent characters." |
-| Proof line | Concrete fact, scene, metric | "Used on 1,200 short films since March." |
-| CTA | Action + result | "Generate your first storyboard" |
+| 第一次看到，弄不清用途 | 一个具体场景与看得见的结果 | 打开示例、试用一项功能 |
+| 在比较，担心不适合 | 真实样本、规格、适用对象与边界 | 对照规格、查看适配条件 |
+| 觉得贵或担心风险 | 总价对应的交付、限制、已确认的保障 | 选择规格、查看可选场次 |
+| 已决定行动 | 费用、门槛、时间地点、提交后的真实反馈 | 选择时间、发起咨询或下单 |
+| 老客再访 | 本次真正不同的内容、补充或续订条件 | 查看更新、续订或再次预约 |
 
-## Headline formulas (with good examples)
+选择与真实页面能力相符的动作。没有限时、赠品、库存或服务承诺的证据就删去对应话术。涉及效果的案例保留原始样本、期间和条件，数据不足则改成可亲自验证的演示。
 
-- **Result**: "A story becomes a shootable storyboard." / "Make your exhibition visit worth the trip."
-- **New category**: "The creative workspace for AI filmmaking." / "Financial infrastructure to grow your revenue."
-- **Contrast**: "Your shortcut to everything." / "The best thing you've never heard."
-- **Insight/tension**: "People don't lack tools; they lose time switching between them."
+## 从主张写到控件
 
-### Banned headline patterns
+- 引题回答品类或受众。标题承载一个值得记住的结果或画面。副标题补上实现方式。证据放在主张附近，价格、限制和下一步与按钮一起看。按需要删层。
+- 把功能名改写成访客能做的事。例如软件确实支持局部重剪时，「智能剪辑模块」可以写成「只改这一镜，其他镜头照旧」，英文可写成 “Change one shot. Keep the rest.” 删去「赋能」「重新定义」「臻享」一类撑不起主张的词。
+- 图负责展示已经能看见的东西。文字交代图里看不出的价值与条件。高端品牌可从某种材料触感、一次操作、一道服务选择或工艺差异入手。由品牌本身决定语言是直率、细腻、幽默还是大胆。
+- 每一屏解决一个新的疑问。说明、报价、FAQ、按钮、错误和成功反馈沿用同一组事实。按钮写清点击后实际发生的事。只打开选项时写「选择场次」，提交申请后尚待确认时写「申请已收到」。演示版在操作前讲明范围。
+- 预约和购买页给出清楚的主行动。用户只要品牌标语或不要 CTA 时按要求留白。页面外的策略说明不能代替顾客看到的文案。
 
-- Empower creation with AI / 用 AI 赋能创作
-- Redefine the future / 重新定义未来
-- One-stop intelligent platform / 一站式智能平台
-- Technology meets art / 科技与艺术的碰撞
-- Unlock infinite possibilities / 解锁无限可能
-- 匠心 / 臻享 / 尊崇 as filler (in 地产/luxury, use only with a concrete object attached)
+### 例一 · 茶席预约
 
-## Outcome over feature
+假设简报确认一小时品三款茶，最后可亲自冲泡其中一款，每位 168 元。主图已展示茶汤。对犹豫自己是否懂茶的客人，可以这样写。
 
-| Don't write | Write |
-|---|---|
-| Multi-model generation | Compare several visual directions in one creation. |
-| Smart analysis module | Find the eight seconds people remember most. |
-| All-in-one workflow | Keep story, storyboard, video, and revision in one workspace. |
-| Advanced editing capabilities | Edit one shot without rebuilding the whole sequence. |
+> **先喝三盏，再亲手泡一盏。**
+>
+> 茶师带你依次尝龙井、白牡丹和肉桂。喜欢哪一款，就学着泡哪一款。
+>
+> 60 分钟 · 每位 ¥168
+>
+> 选择品茶时间
 
-## Specificity rules
+若简报没有亲手冲泡环节，连同标题的承诺一起撤掉。若只是本地原型，末步写「生成本地预约单」，并说明没有订座或扣款。这些示例数据不能带入新项目。
 
-- "Generate 9 editable storyboard frames from one story" > "Experience powerful AI generation"
-- "9 月 25 日起开放，免费入场" > "一场盛大的艺术体验等你开启"
-- Numbers must be real and defensible. A fake number destroys the whole page's proof budget.
+### 例二 · 软件演示
 
-## CTA copy
+已知工具可以在视频的具体帧上留批注，有可操作的样片。面对在群里反复解释改哪一帧的剪辑师，标题可用「要改哪一帧，就在那一帧说」。首屏演示点选画面和定位批注，按钮用「在样片上留条批注」。没有实测依据时不承诺节省多少时间。
 
-Action + immediate outcome. Good: "Generate your first storyboard" / "Upload a melody" / "预约私人导览" / "Start free". Secondary CTA only when it reduces risk ("Watch 90s demo"). Never two equally-weighted primary CTAs.
+## 有分享目标时
 
-## Chinese copy rhythm (中文文案专项)
+写清谁会把哪一屏发给谁，以及对方收到后能做什么。日常拼单适合一句能直接确认的数量和价格，朋友相约适合共同体验的一个细节，商务礼赠需要说得出口的选礼依据，专业服务适合可用来判断适配性的演示。按关系和语境选择，不按年龄套语气。
 
-以下用于新写的文案。已经锁定的原文、数字、空格和标点照录，按 [OJO 02](ojo-design.md) 在目标宽度校样。例句中的数字不属于项目事实。
+分享标题或截屏离开原页后，接收者能认出产品、理由和必要条件吗？朗读时像分享者本人吗？拿掉品牌特有的功能或体验后，分享理由还完全相同吗？如果相同，把真实差异放回文案。只有用户需要时才额外交付分享卡、转发语或传播方案。
 
-- 中文首屏主标题 ≤ 14 字最佳，一眼读完；副标题一到两行，每行 ≤ 22 字。
-- 中文靠**节奏和断句**建立高级感，不靠形容词堆叠。短句、对仗、留白。
-- 数字用阿拉伯数字（"9 张分镜"不是"九张分镜"），数字与中文之间留半角空格。
-- 标点：正文全角标点；标题可省略句末标点；禁止连续感叹号。
-- 高端/地产语境可文白相济，但每个文言词必须有实义，不做装饰。
-- 双语页面：中文为主时英文只做 eyebrow/装饰层，不并排翻译每句话。
+## 交付前
 
-## General prohibitions
-
-- Empty superlatives; repeated "not X, but Y" constructions; corporate jargon
-- Overlong explanatory paragraphs; feature names as major headings
-- Claims that cannot be proven; several equally important CTAs
+1. 核对标题里的每个动作与事实。比如「再来一杯」隐含续杯条件，「预约成功」要求真实确认。中英文价格、日期、型号和限制一致。
+2. 遮住品牌名后若能平移到任何竞品，换入有证据的产品细节。删掉策略说明，再独立阅读标题和主按钮。要求突破时另测构想能否利用页面本身演示、比较或互动，不虚构奖项和效果。
+3. 中文按语义和最窄容器断行，避免空泛修饰、标点悬挂和数字拆分。英文写成自然短句，双语按访问者需要分层。用户给出严格长度时按其口径核字。没有指定口径时按可见字符计入标点、数字和字母，不计排版标记。锁定原文优先，按 [OJO 02](ojo-design.md) 校样。
+4. 实际点击核对文案、状态和结果。若做 A/B 测试，给出不同的决策理由、保持不变的条件和要观察的行动。没有真实实验就把效果列为假设。用户只要成稿时只交成稿。

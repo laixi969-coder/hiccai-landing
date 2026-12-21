@@ -14,11 +14,21 @@ Plan, write, build and audit landing pages. The same entry point supports focuse
 
 > $hiccai-landing 把「燕麦冰拿铁」「¥32」放进 328 CSS px 的菜单卡。左右各 16，价格留 64，间距 12。给字阶和断行，别改金额。
 
+## 文案与品牌表达
+
+新写或改写页面时会用到 [首屏、销售与分享文案](references/copy-patterns.md)。品牌表达看产品细节，转化文案看访客疑问与可验证的交付，分享文案看转给谁、为何值得转。示例与步骤均为落地页专用。
+
+如已安装 [hiccai-wenan](https://github.com/laixi969-coder/hiccai-wenan)，可同时使用其对应模块。此处参考的是 [v4.1.0 的公开版本](https://github.com/laixi969-coder/hiccai-wenan/tree/8fcef7540b51017cbbdda13e7c30a49539b917e3)。原仓库标注 Private use，本包不附带该技能原文。单独安装 hiccai-landing 也可完成页面文案。
+
+> $hiccai-landing 只改工具首页的主副标题和按钮。访客想知道能否在样片上试用，请用已知功能说明，不要写没有验证的提效比例。
+
 ## 按需使用
 
 [主入口](SKILL.md) 保留页型、文案、标杆拆解、动效、design.md、构建与 SEO/GEO 规范。定方向用 04 审美和 05 品牌规范，定布局用 02 字阶和 03 网格，验收用 01 层级和 06 交互。07 单独交付排样，不会自动启动生图或发布。
 
 [视觉与交互](references/ojo-design.md) · [可编辑文字层](references/type-proof.md) · [场景测试](test-prompts.json)
+
+新页面先从产品和场景选底色，再确定配图和界面。用 [配色检查](references/ojo-design.md#palette) 对比候选方案、实测背景和文字对比度。已指定的品牌色按约束保留。示例里的颜色仅用于展示数据格式与排样。
 
 需要离线核算和 SVG 时，使用 Python 3.9 或更新版的标准库。在技能目录运行以下命令。样例文案和金额均为虚构，SVG 输出路径需尚不存在。
 

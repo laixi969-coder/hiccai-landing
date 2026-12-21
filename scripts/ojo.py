@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline OJO layout arithmetic and editable, flat-background SVG proofs."""
+"""Offline OJO palette checks, layout arithmetic and editable SVG proofs."""
 
 import argparse
 import json
@@ -52,12 +52,32 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
 
 
-def luminance(color):
+def channels(color):
     if not isinstance(color, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
         raise ValueError("颜色须为 #RRGGBB")
-    rgb = (n / 255 for n in bytes.fromhex(color[1:]))
+    return bytes.fromhex(color[1:])
+
+
+def luminance(color):
+    rgb = (n / 255 for n in channels(color))
     r, g, b = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb)
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(a, b):
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+
+
+def palette(args):
+    base = channels(args.base)
+    r, g, b = base
+    # Review light, gently yellow-tinted surfaces. Do not flag whites or saturated gold.
+    warm = r >= 225 and b >= 195 and r >= g and 6 <= r - b <= 55 and g - b >= 0.4 * (r - b)
+    near = [ref for ref in args.previous
+            if max(abs(x - y) for x, y in zip(base, channels(ref))) <= 12]
+    ratio = contrast(luminance(args.base), luminance(args.ink))
+    return dict(base=args.base, ink=args.ink, warm_light=warm, near_previous=near,
+                contrast=round(ratio, 3), below_4_5=ratio < 4.5)
 
 
 def proof(args):
@@ -105,7 +125,7 @@ def proof(args):
         ink = luminance(color)
         if color.lower() == data["background"].lower():
             raise ValueError(f"第 {i} 层与底色相同")
-        if (max(ink, paper) + 0.05) / (min(ink, paper) + 0.05) < 4.5:
+        if contrast(ink, paper) < 4.5:
             faint.append(i)
         x, y, right, bottom = box([layer.get("x"), layer.get("y"), layer.get("w"), size * 1.2])
         if any(x < r and l < right and y < b and t < bottom for l, t, r, b in used):
@@ -132,6 +152,10 @@ def proof(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    colors = commands.add_parser("palette", help="检查底色、近似复用和文字对比度")
+    colors.add_argument("--base", required=True, help="实际底色 #RRGGBB")
+    colors.add_argument("--ink", required=True, help="前景文字 #RRGGBB")
+    colors.add_argument("--previous", action="append", default=[], help="用于比较的底色，可重复")
     row = commands.add_parser("row", help="估算标题与预留栏并排所需宽度")
     grid = commands.add_parser("grid", help="计算列宽和跨列宽并反算总宽")
     for group in (row, grid):
@@ -147,10 +171,11 @@ def main():
         export.add_argument(name, type=Path)
     args = parser.parse_args()
     try:
-        result = proof(args) if args.command == "proof" else measure(args)
+        run = {"row": measure, "grid": measure, "palette": palette, "proof": proof}
+        result = run[args.command](args)
         print(json.dumps(result, ensure_ascii=False, allow_nan=False))
     except (OSError, ValueError, OverflowError) as error:
-        sys.exit(f"排样失败 — {error}")
+        sys.exit(f"{args.command} 失败 — {error}")
 
 
 if __name__ == "__main__":

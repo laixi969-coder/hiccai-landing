@@ -44,6 +44,39 @@ class LayoutTest(unittest.TestCase):
         self.run_cli(*args, 7, reject=True)
         self.run_cli(*args, 2, "--width", "100%", reject=True)
 
+    def test_prior_backgrounds_and_near_matches(self):
+        for base in ("#F6F1E6", "#F5F1E8", "#fbf7eb", "#faf7ef", "#fbf4e9"):
+            with self.subTest(base=base):
+                result = self.run_cli("palette", "--base", base, "--ink", "#182f26",
+                                      "--previous", "#FbF7Eb", "--previous", "#303132")
+                self.assertTrue(result["warm_light"])
+                self.assertEqual(result["near_previous"], ["#FbF7Eb"])
+                self.assertEqual(result["base"], base)
+
+    def test_supplied_warm_background_survives_export(self):
+        menu = json.loads(MENU.read_text(encoding="utf-8"))
+        menu["background"] = "#F6F1E6"
+        (self.path / "brand.json").write_text(json.dumps(menu))
+        self.run_cli("proof", "brand.json", COPY, self.output)
+        background = ET.parse(self.output).find("{http://www.w3.org/2000/svg}rect")
+        self.assertEqual(background.get("fill"), menu["background"])
+
+    def test_near_matches_include_other_hues(self):
+        result = self.run_cli("palette", "--base", "#082630", "--ink", "#ffffff",
+                              "--previous", "#092933", "--previous", "#fbf7eb")
+        self.assertEqual(result["near_previous"], ["#092933"])
+        self.assertFalse(result["warm_light"])
+        self.assertFalse(result["below_4_5"])
+
+    def test_contrast_and_neutral_exceptions(self):
+        for base in ("#FFFFFF", "#e6e6e6", "#D2EBFE", "#FFD700", "#AE0510"):
+            self.assertFalse(self.run_cli("palette", "--base", base, "--ink", "#222222")["warm_light"])
+        result = self.run_cli("palette", "--base", "#000000", "--ink", "#FFFFFF")
+        self.assertEqual(result["contrast"], 21)
+        self.assertEqual(result["near_previous"], [])
+        self.assertTrue(self.run_cli("palette", "--base", "#FFFFFF", "--ink", "#777777")["below_4_5"])
+        self.run_cli("palette", "--base", "#FFFFFF", "--ink", "#FFFFFF", "--previous", "red", reject=True)
+
     def test_editable_menu_and_no_overwrite(self):
         result = self.run_cli("proof", MENU, COPY, self.output)
         self.assertEqual(result["contrast_below_4_5"], [])
@@ -57,7 +90,7 @@ class LayoutTest(unittest.TestCase):
     def test_breaks_escaping_and_low_contrast(self):
         menu = json.loads(MENU.read_text(encoding="utf-8"))
         menu["layers"] = menu["layers"][:2]
-        menu["layers"][0].update(text=" A & <B> ", color="#F6F1E7")
+        menu["layers"][0].update(text=" A & <B> ", color="#EEEEEE")
         menu["layers"][1].update(text="¥32")
         (self.path / "lines.json").write_text(json.dumps(menu))
         (self.path / "copy.json").write_text(json.dumps([" A & <B> ¥32"]))

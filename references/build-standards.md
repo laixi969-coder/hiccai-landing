@@ -39,7 +39,7 @@ Mobile is a different reading sequence, not a compressed desktop page.
 
 For requested imagery, prefer supplied assets and use an available image tool when needed.
 
-1. **Prompt authoring** — use `imagegen-frontend-web` if available. Write one prompt per section needing imagery; vary composition anchors (never default left-text/right-image every time); one consistent palette + accent across all images; ban purple-AI-glow, floating blobs, generic dashboard spam.
+1. **Prompt authoring** — use the [project palette](ojo-design.md#palette) before any imagery. Specify background hue, lightness and light temperature separately from subject color. Keep props, text-safe space and device crops consistent with that decision. Optional guidance from `imagegen-frontend-web` can inform composition. Ignore presets that conflict with the chosen direction.
 2. **Aspect ratios** — hero background 21:9 or 16:9; section side-image 4:3 or 3:4; evidence grid tiles 1:1; OG share card 1200×630 when preparing a public share.
 3. **Post-process** — convert to WebP (quality ~80), fit the ≤2MB page budget; save beside the page in `assets/` (or embed as data URI only if the file must stay single); write meaningful alt text.
 4. **Consistency check** — view all generated images together before embedding; if two images could belong to different websites, regenerate the outlier with the shared palette/mother-concept restated in the prompt.
@@ -92,4 +92,5 @@ For conversion measurement, select the events that exist on this page.
 3. Test links, CTAs and form paths. Mock external writes or use a sandbox. Check for dead ends, duplicate submissions and console errors.
 4. Toggle reduced motion; confirm content readable without animation.
 5. Check metadata appropriate to the delivery target. Review both screenshots for focus and obstruction with [OJO 01](ojo-design.md).
+6. Compare large background areas in the rendered hero, mobile crop and form with the chosen palette. Inspect image pixels, overlays and fallback fills independently. Check text and button contrast with [OJO 05](ojo-design.md#palette).
 Report results honestly; a page that was written but never opened is not delivered.
