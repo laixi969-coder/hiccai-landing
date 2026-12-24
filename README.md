@@ -4,6 +4,8 @@
 
 Plan, write, build and audit landing pages. The same entry point supports focused OJO design reviews, Chinese typography, responsive grids, interaction states and editable text proofs.
 
+[首屏背景与案例选择](references/hero-backgrounds.md) 覆盖全幅场景图、原创 SVG、三维建模、离线渲染、Three.js 和交互回退。新建完整页面必须具备产品专属的视觉背景。整页脚本会检查媒体实际可见性和浅暖底覆盖面积。
+
 ## 直接用
 
 将整个 `hiccai-landing` 文件夹放到 Codex 的 `~/.codex/skills/` 或 Claude Code 的 `~/.claude/skills/`。已安装同名版本时先备份，在原位置更新。Codex 用 `$hiccai-landing`，Claude Code 用 `/hiccai-landing`。无需 OJO 账号、LuminaFlow 或额外的子技能。
@@ -35,11 +37,22 @@ Plan, write, build and audit landing pages. The same entry point supports focuse
 ```sh
 python3 scripts/ojo.py row --width 328 --left 16 --right 16 --reserved 64 --gap 12 --text '燕麦冰拿铁' --size 18
 python3 scripts/ojo.py grid --width 1080 --left 72 --right 72 --columns 6 --gap 24 --span 3
-python3 scripts/ojo.py proof examples/menu.json examples/copy.json /tmp/hiccai-menu-preview.svg
-python3 tests/test_ojo.py
+python3 scripts/ojo.py proof examples/menu.json examples/copy.json /tmp/hiccai-menu-preview.svg --regions examples/regions.json
+python3 -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-前两项可复算品名可用宽 220、单列 136 和跨三列 456。第三项比对原文、框体与禁入区，输出 12 个可编辑文本节点。估宽与纯色背景对比度只供初筛，最终按目标字体和实际画面验收。
+前两项可复算品名可用宽 220、单列 136 和跨三列 456。第三项逐条比对原文、金额、禁入区及 4 个独立分区，输出 12 个可编辑文本节点。省略 --regions 时只检查价格明显倒序，出现 needs_group_review 请按原始简报核对归属。估宽与纯色背景对比度只供初筛，最终按目标字体和实际画面验收。
+
+## 出品与复测
+
+- 先区分[已确认与演示承诺](references/copy-patterns.md#claims)。对开放式重点项目，用同一标题、价格和主行动做[首屏选稿](references/ojo-design.md#art-review)。只改文案、已给方向或原文锁定时不扩展任务。
+- 需要在本地批量核对单文件时，参照 [page-check.json](examples/page-check.json) 写原始核对项，使用已有的 Node、Playwright 和 Chromium 执行下方命令。浏览器脚本不代替交互与视觉评审，操作前请读[成品核验](references/build-standards.md#local-check)。
+- [场景题](test-prompts.json) 的 expected 供复核者使用。将独立生成的第 16 至 19 题纯文本各存为题号对应的 txt，用 LANDING_DRAFTS 指向该目录再运行测试，未指定时核对包内四份样稿。它只筛选明显的事实冲突和遗漏，表达质量与其他题仍需逐题评审。
+
+```sh
+node scripts/page-check.cjs /path/to/landing.html /path/to/brief.json /path/to/new-proof
+LANDING_DRAFTS=/path/to/new-drafts python3 -B tests/test_copy.py
+```
 
 ## 来源与许可
 

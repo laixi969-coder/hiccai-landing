@@ -13,6 +13,15 @@ Motion must do one of four jobs: direct attention, explain a mechanism, show a s
 - Number/data transition only when the number itself matters
 - Gallery, scene, or artwork transition for emotional pacing (museum/premium)
 
+## 从案例判断该怎么动
+
+参考[原站观察](hero-backgrounds.md#案例选择)。记录触发动作、变化的元素、保持不动的信息、结束状态和减少动态时的替代。停在一张截图只能判断构图。优先选能解释产品的一处变化。
+
+- 从材质近景切到产品细节，保持纹理位置或轮廓连续。缩小到手机后，检查起点和终点都能认出关键部位。
+- 点击不同工件换样时锁住角度和光向。手动拖动时只让角度跟手，结束后停在用户选定的位置。
+- 产品演示里让选中项、帧号、主画面和背景同步。快速连续切换时用最后一次选择，避免排队播放旧状态。
+- 套色、分层和前后对照应共用对齐点，切换说明与图层一起更新。减少动态时直接显示目标状态。
+
 ## Timing
 
 | Interaction | Duration |
@@ -31,7 +40,7 @@ Easing: entrances ease-out, exits ease-in, movement ease-in-out. Default `cubic-
 - No scroll-jacking that blocks reading; the user must always be able to scroll past.
 - No continuous motion without purpose (floating orbs, endless particle fields).
 - Text must never wait for an animation to become readable.
-- No desktop 3D/parallax reproduced on mobile by default — replace with static composition or simple fade.
+- Drop decorative parallax on mobile. When rotation or zoom is how visitors compare objects, preserve touch and keyboard control. Redraw on input, never require continuous motion, and provide a static comparison if rendering fails.
 - Always support `prefers-reduced-motion`: animations collapse to opacity-only or none; demo loops show a static final frame.
 
 ## Implementation notes

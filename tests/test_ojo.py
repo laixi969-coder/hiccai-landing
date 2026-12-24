@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / "scripts/ojo.py"
 MENU = ROOT / "examples/menu.json"
 COPY = ROOT / "examples/copy.json"
+REGIONS = ROOT / "examples/regions.json"
 
 
 class LayoutTest(unittest.TestCase):
@@ -80,12 +81,77 @@ class LayoutTest(unittest.TestCase):
     def test_editable_menu_and_no_overwrite(self):
         result = self.run_cli("proof", MENU, COPY, self.output)
         self.assertEqual(result["contrast_below_4_5"], [])
+        self.assertEqual(result["regions_checked"], 0)
+        self.assertTrue(result["needs_group_review"])
         original = json.loads(COPY.read_text(encoding="utf-8"))
         lines = ET.parse(self.output).findall("{http://www.w3.org/2000/svg}text")
         self.assertEqual([line.text for line in lines], original)
         self.output.write_bytes(b"keep")
         self.run_cli("proof", MENU, COPY, self.output, reject=True)
         self.assertEqual(self.output.read_bytes(), b"keep")
+
+    def test_grouped_description_wrap_keeps_source_indices(self):
+        menu = json.loads(MENU.read_text(encoding="utf-8"))
+        description = menu["layers"][5]
+        menu["layers"][5:6] = [
+            {**description, "text": "双份浓缩，"},
+            {**description, "text": "鲜奶与冰。", "y": 426},
+        ]
+        (self.path / "wrap.json").write_text(json.dumps(menu))
+        result = self.run_cli("proof", "wrap.json", COPY, self.output, "--regions", REGIONS)
+        self.assertEqual(result["regions_checked"], 4)
+        self.assertFalse(result["needs_group_review"])
+        texts = ET.parse(self.output).findall("{http://www.w3.org/2000/svg}text")
+        self.assertEqual([line.text for line in texts[5:7]], ["双份浓缩，", "鲜奶与冰。"])
+
+    def test_content_swapped_by_position_only(self):
+        for field, left, right, args in (
+            ("prices without regions", 4, 8, ()),
+            ("prices", 4, 8, ("--regions", REGIONS)),
+            ("product names", 3, 7, ("--regions", REGIONS)),
+            ("descriptions", 5, 9, ("--regions", REGIONS)),
+        ):
+            with self.subTest(field=field):
+                menu = json.loads(MENU.read_text(encoding="utf-8"))
+                a, b = menu["layers"][left], menu["layers"][right]
+                a["y"], b["y"] = b["y"], a["y"]
+                (self.path / "swap.json").write_text(json.dumps(menu))
+                self.run_cli("proof", "swap.json", COPY, self.output, *args, reject=True)
+                self.assertFalse(self.output.exists())
+
+    def test_shared_region_still_needs_review(self):
+        combined = [{"items": list(range(1, 13)), "box": [0, 0, 1200, 900]}]
+        (self.path / "one.json").write_text(json.dumps(combined))
+        result = self.run_cli("proof", MENU, COPY, self.output, "--regions", "one.json")
+        self.assertEqual(result["regions_checked"], 1)
+        self.assertTrue(result["needs_group_review"])
+
+    def test_reject_split_amount_or_changed_source_boundary(self):
+        menu = json.loads(MENU.read_text(encoding="utf-8"))
+        menu["layers"] = menu["layers"][:2]
+        for source, first, second in (
+            (["¥28"], "¥2", "8"),
+            (["原价 ￥1,299.90 / 人"], "原价 ￥1,299.90", " / 人"),
+            (["168 元一位"], "168 元", "一位"),
+            (["¥2", "80杯"], "¥28", "0杯"),
+        ):
+            with self.subTest(source=source):
+                menu["layers"][0]["text"] = first
+                menu["layers"][1]["text"] = second
+                (self.path / "split.json").write_text(json.dumps(menu))
+                (self.path / "copy.json").write_text(json.dumps(source))
+                self.run_cli("proof", "split.json", "copy.json", self.output, reject=True)
+                self.assertFalse(self.output.exists())
+
+    def test_reject_invalid_regions(self):
+        regions = json.loads(REGIONS.read_text(encoding="utf-8"))
+        for field, value in (("items", [1]), ("items", [1, 2, 3]), ("items", [True, 2]),
+                             ("box", [0, 0, 1200, 190]), ("box", [0, 0, 1201, 180])):
+            with self.subTest(field=field, value=value):
+                invalid = [{**regions[0], field: value}, *regions[1:]]
+                (self.path / "regions.json").write_text(json.dumps(invalid))
+                self.run_cli("proof", MENU, COPY, self.output, "--regions", "regions.json", reject=True)
+                self.assertFalse(self.output.exists())
 
     def test_breaks_escaping_and_low_contrast(self):
         menu = json.loads(MENU.read_text(encoding="utf-8"))

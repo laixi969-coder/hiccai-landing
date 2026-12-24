@@ -24,13 +24,22 @@ When asked to create `design.md`, use this structure:
 - User tension:
 - Key differentiator:
 - Reason to believe:
+- Claim register (reuse the original source when available):
+  - Object / field | value + unit | source + applicable conditions | confirmed, demo or unresolved | affected surfaces
+- Missing proof and promises to omit:
 
 ## 4. Creative Direction
 - Visual mother concept:
+- Hero background medium, source, focal subject, desktop and phone crops, text exclusion zone:
+- Static fallback and keyboard/touch controls for any 3D view:
+- Reference links, observed interactions and original adaptation:
 - Brand temperament:
 - Emotional curve:
 - Reference logic:
+- Alternative compositions and reasons for selection, if explored:
 - Selected composition, focus, and protected subject area:
+- Per image: job, source, proof vs illustration, crop, light and material:
+- Brand details recognizable without the logo:
 - Do / Do not:
 
 ## 5. Design System
@@ -67,17 +76,20 @@ For every section specify:
 - Video behavior:
 - Image format:
 - SEO metadata + OG/share card:
-- Analytics events:
+- Event names and actual outcomes. Separate demo, open, modify, attempt, failure and confirmed result:
+- Persistence, time zone and recovery behaviour when applicable:
 
 ## 9. Acceptance Checklist
 - Strategy clarity
 - Compare intended reading order with both rendered screenshots
 - Verify desktop and mobile surfaces, imagery, overlays and dialog colors. Explain any intentional reuse across brands.
-- Verify locked copy, smallest container, and subject clearance
+- Verify locked copy and price associations, smallest container, short landscape and subject clearance
+- Check quote changes, failed writes, revisits and date boundaries when relevant
 - Check keyboard operation, repeated clicks, and retry behavior
 - Accessibility
 - Performance
-- Conversion tracking
+- Conversion tracking if requested
+- Actual screenshots, test conditions, unresolved observations and next experiment
 ```
 
 Rules:

@@ -12,6 +12,8 @@ When the user provides reference sites, never copy surface style. Extract seven 
 | Motion | What does animation explain or make felt? |
 | Conversion | What action is made easiest? |
 
+先读[案例选择与原站观察](hero-backgrounds.md#案例选择)，按当前任务挑选风格与交互依据。
+
 ## Canonical teardowns
 
 - **Apple** — cinematic pacing; product and light as the hero; one benefit per screen; copy is short value judgments; proof is the object itself in extreme detail.

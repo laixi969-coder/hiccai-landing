@@ -80,6 +80,51 @@ def palette(args):
                 contrast=round(ratio, 3), below_4_5=ratio < 4.5)
 
 
+NUMBER = r"\d+(?:[,，]\d{3})*(?:[.．]\d+)?"
+PRICE = re.compile(
+    rf"(?:(?:[¥￥$＄€£]|CNY|RMB|USD|HKD|人民币)\s*{NUMBER}(?:\s*元)?|{NUMBER}\s*(?:元|美元|港元))"
+    r"(?:\s*(?:[/／]|每|一)\s*(?:[A-Za-z]+|人次|小时|个月|[人位杯件份次月年天晚瓶箱套]))?",
+    re.IGNORECASE,
+)
+
+
+def overlaps(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def check_copy(originals, lines, regions):
+    """Match adjacent lines to one source field at a time, before writing the SVG."""
+    remaining = iter(lines)
+    prices = {}
+    for index, source in enumerate(originals, 1):
+        amounts = list(PRICE.finditer(source))
+        offset = 0
+        while offset < len(source):
+            line = next(remaining, None)
+            if line is None or not source.startswith(line[0], offset):
+                raise ValueError(f"第 {index} 条原文不符，检查文字、顺序或跨条拼接")
+            text, rect = line
+            if regions:
+                left, top, right, bottom = regions[index]
+                if not (left <= rect[0] and top <= rect[1] and rect[2] <= right and rect[3] <= bottom):
+                    raise ValueError(f"第 {index} 条原文的文字层超出指定分组区域")
+            end = offset + len(text)
+            for amount in amounts:
+                if amount.start() < end < amount.end():
+                    raise ValueError(f"第 {index} 条原文的金额与计价单位不能拆行")
+                if offset <= amount.start() < end:
+                    prices.setdefault(regions.get(index), []).append(rect)
+            offset = end
+    if next(remaining, None) is not None:
+        raise ValueError("文字层超出原文条数")
+    # Prices sharing an area (including an unspecified one) have no independent anchors.
+    for boxes in prices.values():
+        for previous, current in zip(boxes, boxes[1:]):
+            if current[3] <= previous[1] or (current[1] < previous[3] and current[2] <= previous[0]):
+                raise ValueError("价格位置与原文阅读顺序相反，请核对商品或用 --regions 细分区域")
+    return any(len(boxes) > 1 for boxes in prices.values())
+
+
 def proof(args):
     data, originals = load(args.input), load(args.copy)
     if not isinstance(data, dict) or "error" in data:
@@ -94,6 +139,8 @@ def proof(args):
     layers, avoid = data.get("layers"), data.get("avoid")
     if not isinstance(layers, list) or not 1 <= len(layers) <= 24:
         raise ValueError("需要 1 到 24 个文字层")
+    if len(originals) > len(layers) or sum(map(len, originals)) > 500 * len(layers):
+        raise ValueError("现有图层不足以容纳逐条原文")
     if not isinstance(avoid, list) or len(avoid) > 64:
         raise ValueError("avoid 应为数组，最多 64 个禁入框")
 
@@ -106,6 +153,27 @@ def proof(args):
         if w <= 0 or h <= 0 or x + w > width or y + h > height:
             raise ValueError(f"无效或越界的框 {rect}")
         return x, y, x + w, y + h
+
+    groups, regions = [], {}
+    if args.regions:
+        groups = load(args.regions)
+        if not isinstance(groups, list) or not 1 <= len(groups) <= len(originals):
+            raise ValueError("分组区域须为非空数组，组数不能超过原文条数")
+        for group in groups:
+            if not isinstance(group, dict) or set(group) != {"items", "box"}:
+                raise ValueError("每个分组需要 items 和 box")
+            area = box(group["box"])
+            if any(overlaps(area, other) for other in regions.values()):
+                raise ValueError("分组区域不能相交")
+            items = group["items"]
+            if not isinstance(items, list) or not items:
+                raise ValueError("items 须为非空原文序号数组")
+            for index in items:
+                if type(index) is not int or not 1 <= index <= len(originals) or index in regions:
+                    raise ValueError("分组原文序号须从 1 开始，不能重复或越界")
+                regions[index] = area
+        if len(regions) != len(originals):
+            raise ValueError("分组区域必须覆盖每条原文")
 
     used = [box(rect) for rect in avoid]
     paper = luminance(data.get("background"))
@@ -127,26 +195,26 @@ def proof(args):
             raise ValueError(f"第 {i} 层与底色相同")
         if contrast(ink, paper) < 4.5:
             faint.append(i)
-        x, y, right, bottom = box([layer.get("x"), layer.get("y"), layer.get("w"), size * 1.2])
-        if any(x < r and l < right and y < b and t < bottom for l, t, r, b in used):
+        rect = box([layer.get("x"), layer.get("y"), layer.get("w"), size * 1.2])
+        if any(overlaps(rect, other) for other in used):
             raise ValueError(f"第 {i} 层与文字或禁入框相交")
         if 1.05 * estimate(text, size) > layer["w"] + 1e-6:
             raise ValueError(f"第 {i} 层估算字宽超限，请扩框或按语义拆行")
-        used.append((x, y, right, bottom))
-        lines.append(text)
+        used.append(rect)
+        lines.append((text, rect))
         ET.SubElement(svg, "text", {
-            "id": f"line-{i}", "xml:space": "preserve", "x": str(x), "y": str(y),
+            "id": f"line-{i}", "xml:space": "preserve", "x": str(rect[0]), "y": str(rect[1]),
             "dominant-baseline": "text-before-edge", "font-family": "sans-serif",
             "font-weight": "600", "font-size": str(size), "fill": color,
         }).text = text
-    if "".join(lines) != "".join(originals):
-        raise ValueError("文字层与逐条原文不符，请检查顺序、金额、空格和标点")
+    needs_group_review = check_copy(originals, lines, regions)
     if args.output.suffix.lower() != ".svg":
         raise ValueError("请指定新的 .svg 输出文件")
     payload = ET.tostring(svg, encoding="utf-8", xml_declaration=True)
     with args.output.open("xb") as target:
         target.write(payload)
-    return dict(svg=str(args.output), layers=len(lines), contrast_below_4_5=faint)
+    return dict(svg=str(args.output), layers=len(lines), contrast_below_4_5=faint,
+                regions_checked=len(groups), needs_group_review=needs_group_review)
 
 
 def main():
@@ -167,6 +235,7 @@ def main():
     grid.add_argument("--columns", type=int, required=True)
     grid.add_argument("--span", type=int, required=True)
     export = commands.add_parser("proof", help="核对原文和几何边界，输出可编辑 SVG")
+    export.add_argument("--regions", type=Path, help="独立的原文分组与允许区域 JSON")
     for name in ("input", "copy", "output"):
         export.add_argument(name, type=Path)
     args = parser.parse_args()

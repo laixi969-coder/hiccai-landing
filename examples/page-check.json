@@ -1,0 +1,63 @@
+{
+  "cta": "article[data-id='01'] .pick",
+  "facts": [
+    {
+      "at": "header p",
+      "source": "仅本地选品",
+      "must": [
+        "不会下单"
+      ],
+      "firstScreen": true
+    },
+    {
+      "at": "article[data-id='01'] h2",
+      "source": "北岸菜单 01",
+      "must": [
+        "冰拿铁"
+      ],
+      "firstScreen": true,
+      "exact": true
+    },
+    {
+      "at": "article[data-id='02'] h2",
+      "source": "北岸菜单 02",
+      "must": [
+        "燕麦冰拿铁"
+      ],
+      "firstScreen": true,
+      "exact": true
+    },
+    {
+      "at": "article[data-id='01'] .price",
+      "source": "价目 01",
+      "must": [
+        "¥28"
+      ],
+      "exact": true,
+      "firstScreen": true
+    },
+    {
+      "at": "article[data-id='02'] .price",
+      "source": "价目 02",
+      "must": [
+        "¥32"
+      ],
+      "exact": true,
+      "firstScreen": true
+    }
+  ],
+  "forbid": [
+    "下单成功",
+    "门店已接单"
+  ],
+  "extraViews": [
+    [
+      711,
+      375
+    ],
+    [
+      712,
+      375
+    ]
+  ]
+}
